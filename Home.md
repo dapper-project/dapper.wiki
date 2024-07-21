@@ -17,7 +17,7 @@ To get started with Dapper:
 
 - Setup an x86-64 + aarch64 environment either using [virtual machines](https://github.com/dapper-project/dapper/wiki/Environment-Setup) (recommended).
 - [Build Dapper](https://github.com/dapper-project/dapper/wiki/Build-Dapper)
-- [Install the Dapper compiler toolchain to generate transform-able binaries](https://github.com/ssrg-vt/TranProc/wiki/Install-TransProc-Compiler-Toolchain) (optional)
+- [Install the compiler toolchain to generate dapper-compatible binaries](https://github.com/dapper-project/dapper/wiki/Build-the-popcorn%E2%80%90compiler-for-dapper%E2%80%90compatible-applications) (optional, ~15-45mins)
 - [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks) (optional)
 - [Migrate a "Hello World" program](https://github.com/ssrg-vt/TransProc/wiki/Migrate-a-Simple-Program) (recommended)
 - [Migrate processes across architectures](https://github.com/ssrg-vt/TransProc/wiki/Migrate-Processes-across-Different-Architectures) (advanced)
