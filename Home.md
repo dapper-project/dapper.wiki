@@ -15,7 +15,7 @@ This repository provides the CRIU wrapper. The compiler toolchain can be found o
 ## Getting Started
 To get started with Dapper:
 
-- Setup an x86-64 + aarch64 environment either using [virtual machines](https://github.com/ssrg-vt/TranProc/wiki/Emulated-Environment-Setup) (recommended) or on [bare-metal](https://github.com/ssrg-vt/TranProc/wiki/Bare-Metal-Setup) (a RaspberryPi + a x86-64 server)
+- Setup an x86-64 + aarch64 environment either using [virtual machines](https://github.com/dapper-project/dapper/wiki/Environment-Setup) (recommended).
 - [Build Dapper](https://github.com/dapper-project/dapper/wiki/Build-Dapper)
 - [Install the Dapper compiler toolchain to generate transform-able binaries](https://github.com/ssrg-vt/TranProc/wiki/Install-TransProc-Compiler-Toolchain) (optional)
 - [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks) (optional)
