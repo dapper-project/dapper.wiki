@@ -20,14 +20,14 @@ To get started with Dapper:
 - [Live migrate a simple program from `x86` to `ARM`](https://github.com/dapper-project/dapper/wiki/Migrate-a-Simple-Program) (~20 mins)
 
 ## More to Read
-- [Install the compiler toolchain to generate dapper-compatible binaries](https://github.com/dapper-project/dapper/wiki/Build-the-popcorn%E2%80%90compiler-for-dapper%E2%80%90compatible-applications) (optional, ~15-45 mins)
+- [Install the compiler toolchain to generate dapper-compatible binaries](https://github.com/dapper-project/dapper/wiki/Build-the-popcorn%E2%80%90compiler-for-dapper%E2%80%90compatible-applications) (~15-45 mins)
+<!--
 - [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks) (optional)
 - [Migrate processes across architectures](https://github.com/ssrg-vt/TransProc/wiki/Migrate-Processes-across-Different-Architectures) (advanced)
 - [Stack shuffle process](https://github.com/ssrg-vt/TransProc/wiki/Stack-Shuffle)
-  
-Note: It is recommended to try the simple "Hello World" program migration on VMs provided by us before moving on to the advanced ones. Once this is done, the user will understand how the setup is supposed to be done, and they can start migrating advanced tests on custom-built kernels.
+-->
 
-Note: You can skip the compiler toolchain and benchmark-building steps. All the necessary benchmarks are provided within this repository's `test` directory.
+Note: You can skip the compiler toolchain steps, as all the necessary benchmarks are provided within this repository's `test` directory.
 
 ## Contacts
-Please contact Abhishek Bapat (abapat28@vt.edu) or Xiaoguang Wang (xgwang9@uic.edu) for any questions. 
+Please contact Xiaoguang Wang (xgwang9@uic.edu) or Abhishek Bapat (abapat28@vt.edu) for any questions.
