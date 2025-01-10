@@ -16,10 +16,12 @@ This repository provides the CRIU wrapper. The compiler toolchain can be found o
 To get started with Dapper:
 
 - Setup an `x86-64` + `aarch64` environment using [virtual machines](https://github.com/dapper-project/dapper/wiki/Environment-Setup) (~15-30 mins).
-- [Build Dapper](https://github.com/dapper-project/dapper/wiki/Build-Dapper) in each VMs (~15 mins)
+- [Build Dapper on each VMs](https://github.com/dapper-project/dapper/wiki/Build-Dapper) (~15 mins)
+- [Live migrate a simple program from `x86` to `ARM`](https://github.com/dapper-project/dapper/wiki/Migrate-a-Simple-Program) (~20 mins)
+
+## More to Read
 - [Install the compiler toolchain to generate dapper-compatible binaries](https://github.com/dapper-project/dapper/wiki/Build-the-popcorn%E2%80%90compiler-for-dapper%E2%80%90compatible-applications) (optional, ~15-45 mins)
 - [Build the benchmarks](https://github.com/ssrg-vt/TranProc/wiki/Build-the-benchmarks) (optional)
-- [Migrate a "Hello World" program](https://github.com/ssrg-vt/TransProc/wiki/Migrate-a-Simple-Program) (recommended)
 - [Migrate processes across architectures](https://github.com/ssrg-vt/TransProc/wiki/Migrate-Processes-across-Different-Architectures) (advanced)
 - [Stack shuffle process](https://github.com/ssrg-vt/TransProc/wiki/Stack-Shuffle)
   
