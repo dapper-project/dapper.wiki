@@ -24,3 +24,22 @@ After this step, you should have CRIU/CRIT binaries generated:
 ❯ ls tools
 attach_pid  debugger  tracer ...
 ```
+## Update the vDSO Template
+CRIU dumps vDSO pages within the `pages.img` file and verifies their magic values during restoration. If the vDSO in memory does not match the embedded value, restoration may fail.
+
+To ensure compatibility, we recommend using the **Virtual Machines provided**. If you need to try different Linux kernels, update the vDSO templates as follows:
+
+#### 1.	Update the vDSO Template on Each VM:
+On each VM, execute:
+```
+./vdso/vdso.sh
+```
+This updates the vDSO template file:
+- On the `x86` VM: `criu-3.15/lib/py/templates/x86_64_vdso.img.tmpl`
+- On the `arm` VM: `criu-3.15/lib/py/templates/aarch64_vdso.img.tmpl`
+
+#### 2.	Copy Templates for Cross-Architecture Migration:
+- For process migration from `x86` to `arm`, copy `aarch64_vdso.img.tmpl` from the `arm` VM to the `x86` VM.
+- For process migration from `arm` to `x86`, copy `x86_64_vdso.img.tmpl` from the `x86` VM to the `arm` VM.
+
+This ensures the vDSO templates are correctly synchronized for successful cross-architecture process migration.
