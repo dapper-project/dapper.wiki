@@ -38,12 +38,12 @@ docker compose up --build
 
 Access the x86 VM:
 ```
-ssh -p 2222 dapper@localhost
+ssh dapper@localhost -p 2222
 ```
 
 Access the arm VM:
 ```
-ssh -p 2223 dapper@localhost
+ssh dapper@localhost -p 2223
 ```
 The password of the VMs is `dapper`. 
 
