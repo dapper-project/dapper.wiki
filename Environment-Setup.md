@@ -110,7 +110,7 @@ qemu-system-aarch64 \
 -device virtio-blk-device,drive=image -drive if=none,id=image,file=focal-server-cloudimg-arm64.img \
 -device e1000,netdev=net0 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2223-:22
 ```
-This hosts the `x86-64` and `aarch64` cloud images and forwards their SSH port to 5555 and 5556, respectively.
+This hosts the `x86-64` and `aarch64` cloud images and forwards their SSH port to 2222 and 2223, respectively.
 
 <!---
 The following are the credentials for both the VMs:
