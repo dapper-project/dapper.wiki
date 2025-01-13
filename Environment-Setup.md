@@ -8,11 +8,11 @@ We tested running Dapper on `Ubuntu 20.04`. This page demonstrates how to get an
 
 Install [docker](https://docs.docker.com/engine/install/), `docker compose`, and [run docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user).
 
-#### **Step 1**. Clone the repository, download the pre-built QEMU VM images:
+#### **Step 1**. Clone the repository and download the pre-built QEMU VM images:
 ```
 git clone https://github.com/dapper-project/dapper.git
 cd dapper/docker
-./setup_vm_images.sh
+./setup_vm_images.sh -p
 ```
 On success, you should be able to see:
 ```
@@ -47,7 +47,7 @@ ssh dapper@localhost -p 2223
 ```
 The password of the VMs is `dapper`. 
 
-#### **Notes:** (optional)
+#### **Notes:** (optional, but highly recommended)
 
 1. Enabling KVM for Improved Performance:
 
@@ -65,15 +65,18 @@ docker compose up --build
 
 2. Simplifying SSH Login:
 
-To avoid entering a password every time you log in via SSH, generate an SSH key pair on your host machine and copy the public key to the VMs. Use the following commands:
+To avoid entering a password every time you log in via SSH, you can generate an SSH key pair on your host machine and copy the public key to the VMs. Follow these steps:
 ```
 # Generate an SSH key pair
 ssh-keygen -t rsa -b 2048 -f ~/.ssh/id_rsa -N ""
-
-# Copy the public key to the VM
-ssh-copy-id -p <port> dapper@<vm_ip_address>
 ```
-Replace `<port>` and `<vm_ip_address>` with the appropriate values for your setup.
+Use the `ssh-copy-id` command to copy your public key to the VMs. You will be prompted to enter the password (default is `dapper`) once for each VM during this step.
+
+```
+# Copy the public key to the VM
+ssh-copy-id -p 2222 dapper@localhost
+ssh-copy-id -p 2223 dapper@localhost
+```
 
 ---
 
