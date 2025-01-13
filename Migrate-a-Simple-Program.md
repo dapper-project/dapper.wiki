@@ -2,15 +2,15 @@
 
 We provide a simple [`loop` program](https://github.com/dapper-project/dapper/blob/main/test/loop/loop.c) to demonstrate cross-architecture live process migration, along with pre-built binaries for you to try.
 
-Since the VMs in the docker setup do not have dedicated IP addresses, we use the `ssh -t` to execute a program or command remotely with a pseudo-terminal (PTY). Follow these steps using two terminal windows:
+Since the VMs in the docker setup do not have dedicated IP addresses, we use the `ssh -t` to execute a program or command **remotely** with a pseudo-terminal (PTY). Follow these steps by first **starting two terminal windows on the host machine**:
 
-#### Step 1: Start the loop Program on the x86 VM
+#### Step 1: Remotely start the `loop` Program on the `x86` VM
 In **terminal 1**, execute:
 ```
 ssh -p 2222 dapper@localhost -t "~/dapper/test/loop/loop"
 ```
 
-This starts the loop program on the x86 VM. You should see output like:
+This starts the `loop` program on the `x86` VM. You should see output like:
 ```
 $ ssh -p 2222 dapper@localhost -t "~/dapper/test/loop/loop"
 pid: 13068.
@@ -36,7 +36,7 @@ Warn  (criu/files-reg.c:1510): Couldn't find the build-id note for file with fd 
 Transformed the process images.
 ```
 
-#### Step 3: Copy Process Images to the arm VM
+#### Step 3: Copy Process Images to the `arm` VM
 In **terminal 2**, copy the `aarch64` folder to the `arm` VM::
 ```
 ssh -p 2222 dapper@localhost "tar -cf - -C /home/dapper/ aarch64" | ssh -p 2223 dapper@localhost "tar -xf - -C /home/dapper/"
@@ -51,15 +51,20 @@ At this point, the loop program terminates on the `x86` VM, and you will see thi
 Connection to localhost closed.
 ```
 
-#### Step 4: Restore the Process on the arm VM
+#### Step 4: Restore the Process on the `arm` VM
 In **terminal 1**, restore the process on the `arm` VM:
 ```
 ssh -p 2223 dapper@localhost -t "~/dapper/restore.sh ~/aarch64"
 ```
-This restarts the loop program on the arm VM. You should see:
+This restarts the `loop` program on the `arm` VM. You should see:
 ```
 [13] Executing func1 on: aarch64
 [13] Executing func2 on: aarch64
 ... ...
 ```
 
+#### Step 5: Terminate the Process on the `arm` VM
+In **terminal 1**, execute the following command to `kill` the `loop` process:
+```
+ssh -p 2223 dapper@localhost "sudo pkill -f loop"
+```
