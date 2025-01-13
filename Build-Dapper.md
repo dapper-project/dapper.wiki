@@ -13,6 +13,13 @@ It's recommended to clone the Dapper code to the **_same location_** on each VM 
 ```
 ❯ pwd
 /home/dapper/
+❯ git clone https://github.com/dapper-project/dapper.git
+❯ cd dapper; make
+```
+Or you can just pull the repo if you are using our pre-built VMs:
+```
+❯ pwd
+/home/dapper/
 ❯ cd dapper; git pull origin main; make
 ```
 After this step, you should have CRIU/CRIT binaries generated:
