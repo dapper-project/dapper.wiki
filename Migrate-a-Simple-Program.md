@@ -2,9 +2,17 @@
 
 We provide a simple [`loop` program](https://github.com/dapper-project/dapper/blob/main/test/loop/loop.c) to demonstrate cross-architecture live process migration, along with pre-built binaries for you to try.
 
-Since the VMs in the docker setup do not have dedicated IP addresses, we use the `ssh -t` to execute a program or command **remotely** with a pseudo-terminal (PTY). Follow these steps by first **starting two terminal windows on the host machine**:
+Since the VMs in the docker setup do not have dedicated IP addresses, we use the `ssh -t` to execute a program or command **remotely** with a pseudo-terminal (PTY). Follow these steps by first **opening two terminal windows on your host machine**:
 
-#### Step 1: Remotely start the `loop` Program on the `x86` VM
+
+#### Step 0: Set Up the `loop` Program on Both VMs
+In **terminal 1**, run the following commands to set up the `loop` program on both VMs:
+```
+ssh -p 2222 dapper@localhost -t "cd ~/dapper/test/loop; cp loop_x86-64 loop"
+ssh -p 2223 dapper@localhost -t "cd ~/dapper/test/loop; cp loop_aarch64 loop"
+```
+
+#### Step 1: Remotely Start the `loop` Program on the `x86` VM
 In **terminal 1**, execute:
 ```
 ssh -p 2222 dapper@localhost -t "~/dapper/test/loop/loop"
