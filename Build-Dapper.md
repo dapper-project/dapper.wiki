@@ -12,9 +12,8 @@ python3 -m pip install pyelftools jsonpath-ng pyro4 psutil scp protobuf==3.20 ca
 It's recommended to clone the Dapper code to the **_same location_** on each VM and build Dapper:
 ```
 ❯ pwd
-/home/ubuntu/
-❯ git clone https://github.com/dapper-project/dapper.git
-❯ cd dapper; make
+/home/dapper/
+❯ cd dapper; git pull origin main; make
 ```
 After this step, you should have CRIU/CRIT binaries generated:
 ```
